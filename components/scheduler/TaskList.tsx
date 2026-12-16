@@ -1,3 +1,13 @@
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import type { Task, TaskId } from "@/types/tasks";
 import type { TaskTiming } from "@/lib/timing";
 import TaskItem from "./TaskItem";
@@ -7,10 +17,23 @@ type Props = {
   order: TaskId[];
   tasksById: Map<TaskId, Task>;
   timings: Map<TaskId, TaskTiming>;
+  /** Called when a task is dropped on another one. The parent validates and commits the move. */
+  onMove: (activeId: TaskId, overId: TaskId) => void;
 };
 
-function TaskList({ order, tasksById, timings }: Props) {
+
+function TaskList({ order, tasksById, timings, onMove }: Props) {
   const tasks = order.flatMap((id) => tasksById.get(id) ?? []);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  function handleDragEnd({ active, over }: DragEndEvent) {
+    if (!over || active.id === over.id) return;
+    onMove(active.id as TaskId, over.id as TaskId);
+  }
 
   return (
     <div className={` ${taskListColumns} mt-5`}>
@@ -29,11 +52,16 @@ function TaskList({ order, tasksById, timings }: Props) {
       {tasks.length === 0 ? (
         <p className="col-span-full p-6 text-center text-sm text-gray-500">تسکی برای نمایش وجود ندارد.</p>
       ) : (
-        <ol className="col-span-full grid grid-cols-subgrid">
-          {tasks.map((task) => (
-            <TaskItem key={task.id} task={task} timing={timings.get(task.id)} tasksById={tasksById} />
-          ))}
-        </ol>
+        // A fixed `id` keeps dnd-kit's generated aria IDs identical on server and client (no hydration mismatch).
+        <DndContext id="schedule-dnd" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={order} strategy={verticalListSortingStrategy}>
+            <ol className="col-span-full grid grid-cols-subgrid">
+              {tasks.map((task) => (
+                <TaskItem key={task.id} task={task} timing={timings.get(task.id)} tasksById={tasksById} />
+              ))}
+            </ol>
+          </SortableContext>
+        </DndContext>
       )}
     </div>
   );
