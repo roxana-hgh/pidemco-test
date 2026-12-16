@@ -1,19 +1,13 @@
 import type { Task, TaskId } from "@/types/tasks";
 import type { TaskTiming } from "@/lib/timing";
 import TaskItem from "./TaskItem";
+import { taskListColumns } from "./taskListColumns";
 
 type Props = {
   order: TaskId[];
   tasksById: Map<TaskId, Task>;
   timings: Map<TaskId, TaskTiming>;
 };
-
-/**
- * Columns are defined once here; the header and every row use `grid-cols-subgrid` to line up with them.
- * drag | id | name | workshop | status | dependencies | duration | time range | details
- */
-export const taskListColumns =
-  "grid grid-cols-[2rem_3.5rem_minmax(0,1.5fr)_minmax(0,1fr)_7rem_minmax(0,1fr)_3rem_minmax(0,1.5fr)_2.5rem] items-center gap-x-4";
 
 function TaskList({ order, tasksById, timings }: Props) {
   const tasks = order.flatMap((id) => tasksById.get(id) ?? []);

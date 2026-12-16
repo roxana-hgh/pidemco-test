@@ -1,4 +1,4 @@
-import { taskListColumns } from "./TaskList";
+import { taskListColumns } from "./taskListColumns";
 
 const bar = "animate-pulse rounded bg-gray-100";
 
