@@ -47,9 +47,13 @@ function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
         #{task.id}
       </span>
 
-      <p className="truncate text-sm font-medium text-gray-900">{task.name}</p>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-gray-900">{task.name}</p>
+        {/* Tablet: workshop under the name instead of its own column. */}
+        <p className="truncate text-xs text-gray-500 lg:hidden">{task.workshop}</p>
+      </div>
 
-      <span className="truncate text-sm text-gray-500">{task.workshop}</span>
+      <span className="hidden truncate text-sm text-gray-500 lg:block">{task.workshop}</span>
 
       <span>
         <StatusBadge status={task.status} />
@@ -70,13 +74,22 @@ function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
         )}
       </span>
 
-      <span className="text-center font-mono text-sm tabular-nums text-gray-700" dir="ltr">
+      <span className="hidden text-center font-mono text-sm tabular-nums text-gray-700 lg:block" dir="ltr">
         {task.duration}h
       </span>
 
-      <span className="text-center font-mono text-sm tabular-nums text-gray-700" dir="ltr">
-        {timing ? formatTimeRange(timing) : "—"}
-      </span>
+      <div className="flex flex-col items-center">
+        <span className="font-mono text-sm tabular-nums text-gray-700" dir="ltr">
+          {timing ? formatTimeRange(timing) : "—"}
+        </span>
+        {/* Tablet: duration under the time range instead of its own column. */}
+        <span className="text-xs text-gray-500 lg:hidden">
+          مدت{" "}
+          <span className="font-mono tabular-nums" dir="ltr">
+            {task.duration}h
+          </span>
+        </span>
+      </div>
 
       <TaskDetails task={task} tasksById={tasksById} />
     </li>
