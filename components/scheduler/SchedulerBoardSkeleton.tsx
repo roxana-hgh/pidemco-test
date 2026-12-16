@@ -15,9 +15,9 @@ function SchedulerBoardSkeleton() {
             <Skeleton className="h-4 w-72" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Skeleton className="h-9 w-40 rounded-lg" />
-            <Skeleton className="h-9 w-40 rounded-lg" />
-            <Skeleton className="h-9 w-40 rounded-lg" />
+            <Skeleton className="h-8 w-36 rounded-md" />
+            <Skeleton className="h-8 w-36 rounded-md" />
+            <Skeleton className="h-8 w-36 rounded-md" />
           </div>
         </div>
         <TaskListSkeleton />

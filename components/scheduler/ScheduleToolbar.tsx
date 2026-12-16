@@ -28,7 +28,7 @@ function ScheduleToolbar({ canReset, onReset, children }: Props) {
           onClick={onReset}
           disabled={!canReset}
           title={canReset ? undefined : "برنامه در حال حاضر در حالت اول است"}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 text-sm font-medium text-gray-900 transition-colors enabled:hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/15 disabled:cursor-not-allowed disabled:text-gray-400"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2.5 text-sm text-gray-700 transition-colors enabled:hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/10 disabled:cursor-not-allowed disabled:text-gray-300"
         >
           <RotateCcw className="size-4" />
           بازگشت به حالت اول
