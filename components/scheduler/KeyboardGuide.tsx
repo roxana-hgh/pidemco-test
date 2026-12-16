@@ -10,8 +10,8 @@ const shortcuts: { keys: string[]; text: string }[] = [
 /** One-line keyboard reordering hint, shown at the bottom of the task list. */
 function KeyboardGuide() {
   return (
-    <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500">
-      <span className="flex items-center gap-1.5 font-medium text-gray-600">
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-400">
+      <span className="flex items-center gap-1.5 text-gray-500">
         <Keyboard className="size-3.5" />
         کیبورد:
       </span>
@@ -21,7 +21,7 @@ function KeyboardGuide() {
             {keys.map((key) => (
               <kbd
                 key={key}
-                className="rounded border border-gray-200 bg-white px-1.5 py-px font-mono text-[11px] text-gray-700 shadow-[0_1px_0] shadow-gray-200"
+                className="rounded bg-gray-100 px-1.5 py-px font-mono text-[11px] text-gray-600"
               >
                 {key}
               </kbd>

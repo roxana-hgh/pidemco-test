@@ -23,8 +23,8 @@ function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={`col-span-full grid grid-cols-subgrid items-center group border-b border-gray-100 px-4 py-2.5 transition-colors last:border-b-0 ${
-        isDragging ? "relative z-10 rounded-xl bg-white shadow-lg ring-1 ring-gray-200" : "hover:bg-gray-50/70"
+      className={`col-span-full grid grid-cols-subgrid items-center group border-b border-gray-200 px-4 py-2 transition-colors last:border-b-0 ${
+        isDragging ? "relative z-10 rounded-md border-transparent bg-white shadow-menu" : "hover:bg-gray-50"
       }`}
     >
       <button
@@ -34,7 +34,7 @@ function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
         {...listeners}
         aria-label={`جابه‌جایی ${task.name}`}
         title={dragDisabled ? "جابه‌جایی هنگام فیلتر غیرفعال است" : undefined}
-        className={`flex size-8 touch-none items-center justify-center rounded-lg transition-colors ${
+        className={`flex size-8 touch-none items-center justify-center rounded-md transition-colors ${
           dragDisabled
             ? "cursor-not-allowed text-gray-200"
             : "cursor-grab text-gray-400 group-hover:text-gray-600 hover:bg-gray-100 active:cursor-grabbing"
@@ -64,7 +64,7 @@ function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
           task.dependencies.map((depId) => (
             <span
               key={depId}
-              className="rounded-md bg-gray-50 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-gray-600 ring-1 ring-inset ring-gray-200"
+              className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-gray-600"
             >
               {depId}
             </span>

@@ -46,8 +46,8 @@ function TaskList({ order, visibleIds, tasksById, timings, dragDisabled, onMove 
 
   return (
     <div className={taskListScroll}>
-      <div className={`${taskListColumns} rounded-xl border border-gray-200 bg-white`}>
-        <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3 text-sm font-medium text-gray-600">
+      <div className={`${taskListColumns} rounded-lg border border-gray-200 bg-white`}>
+        <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-2.5 text-xs font-medium text-gray-500">
           <span />
           <span>شناسه</span>
           <span>
@@ -88,7 +88,7 @@ function TaskList({ order, visibleIds, tasksById, timings, dragDisabled, onMove 
           </DndContext>
         )}
 
-        <div className="col-span-full rounded-b-xl border-t border-gray-100 bg-gray-50/60 px-4 py-2.5">
+        <div className="col-span-full rounded-b-lg border-t border-gray-200 px-4 py-2.5">
           <KeyboardGuide />
         </div>
       </div>

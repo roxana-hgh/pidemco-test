@@ -12,7 +12,7 @@ type Props = {
  */
 function FilterSummary({ visibleCount, totalCount, onClear }: Props) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-gray-200 bg-gray-50/60 px-4 py-2.5 text-sm text-gray-600">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-md bg-gray-50 px-3 py-2 text-sm text-gray-600">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <ListFilter aria-hidden className="size-4 text-gray-400" />
         <p role="status">
@@ -27,7 +27,7 @@ function FilterSummary({ visibleCount, totalCount, onClear }: Props) {
         <button
           type="button"
           onClick={onClear}
-          className="-mx-1.5 inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/15"
+          className="-mx-1.5 inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/10"
         >
           <X aria-hidden className="size-3.5" />
           پاک کردن فیلترها

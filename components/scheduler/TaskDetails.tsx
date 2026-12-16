@@ -20,7 +20,7 @@ function TaskDetails({ task, tasksById }: Props) {
     <Drawer>
       <DrawerTrigger
         aria-label={`جزئیات ${task.name}`}
-        className="flex size-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        className="flex size-8 items-center justify-center rounded-md text-gray-400 group-hover:text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
       >
         <SquareArrowOutUpRight className="size-4" />
       </DrawerTrigger>
@@ -59,7 +59,7 @@ function TaskDetails({ task, tasksById }: Props) {
 
 function InfoCell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl bg-gray-50 p-3">
+    <div className="flex flex-col gap-1.5 rounded-lg bg-gray-50 p-3">
       <dt className="text-xs text-gray-500">{label}</dt>
       <dd className="text-sm font-medium text-gray-900">{children}</dd>
     </div>
@@ -77,9 +77,9 @@ function TaskLinkList({ title, hint, tasks, empty }: { title: string; hint: stri
       </div>
 
       {tasks.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-gray-200 p-3 text-center text-sm text-gray-400">{empty}</p>
+        <p className="rounded-lg border border-dashed border-gray-200 p-3 text-center text-sm text-gray-400">{empty}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-gray-100 rounded-xl border border-gray-200">
+        <ul className="flex flex-col divide-y divide-gray-100 rounded-lg border border-gray-200">
           {tasks.map((t) => (
             <li key={t.id} className="flex items-center gap-3 px-3 py-2.5">
               <span className="font-mono text-xs tabular-nums text-gray-400" dir="ltr">
