@@ -36,8 +36,8 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
   }
 
   return (
-    <div className={` ${taskListColumns} mt-5`}>
-      <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 pb-2.5 text-xs font-medium text-gray-500">
+    <div className={`${taskListColumns} rounded-xl border border-gray-200 bg-white`}>
+      <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3 text-sm font-medium text-gray-600">
         <span />
         <span>شناسه</span>
         <span>نام تسک</span>

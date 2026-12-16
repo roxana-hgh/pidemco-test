@@ -4,8 +4,8 @@ const bar = "animate-pulse rounded bg-gray-100";
 
 function TaskListSkeleton() {
   return (
-    <div className={taskListColumns} aria-busy="true" aria-label="در حال بارگذاری تسک‌ها">
-      <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 pb-2.5">
+    <div className={`${taskListColumns} rounded-xl border border-gray-200 bg-white`} aria-busy="true" aria-label="در حال بارگذاری تسک‌ها">
+      <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3.5">
         <span />
         {Array.from({ length: 7 }, (_, i) => (
           <span key={i} className={`h-3 w-12 ${bar}`} />
