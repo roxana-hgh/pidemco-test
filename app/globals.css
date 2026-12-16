@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/*
+ * Notion-like warm neutrals. Every component uses `gray-*`, so these values restyle the whole app.
+ * `accent` is the blue used for active filters; `shadow-menu` is the floating menu shadow.
+ */
+@theme {
+  --color-gray-50: #fbfbfa;
+  --color-gray-100: #f1f1ef;
+  --color-gray-200: #e9e9e7;
+  --color-gray-300: #d3d1cb;
+  --color-gray-400: #9b9a97;
+  --color-gray-500: #787774;
+  --color-gray-600: #5f5e5b;
+  --color-gray-700: #45443f;
+  --color-gray-800: #37352f;
+  --color-gray-900: #2f2e2a;
+  --color-accent: #2383e2;
+  --shadow-menu: 0 0 0 1px rgb(15 15 15 / 0.05), 0 3px 6px rgb(15 15 15 / 0.1), 0 9px 24px rgb(15 15 15 / 0.2);
+}
+
 
 html:has(dialog[open]) {
   overflow: hidden;
@@ -35,10 +54,10 @@ html:has(dialog[open]) {
   .ui-select::picker(select) {
     margin-block-start: 0.25rem;
     padding: 0.25rem;
-    border: 1px solid var(--color-gray-200);
-    border-radius: var(--radius-lg);
+    border: 0;
+    border-radius: var(--radius-md);
     background: var(--color-white);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-menu);
   }
 
   .ui-select option {
