@@ -1,22 +1,37 @@
 import { GripVertical } from "lucide-react";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import type { Task, TaskId } from "@/types/tasks";
+import { formatTimeRange, type TaskTiming } from "@/lib/timing";
 import StatusBadge from "./StatusBadge";
 import TaskDetails from "./TaskDetails";
 
 type Props = {
   task: Task;
+  timing: TaskTiming | undefined;
   tasksById: Map<TaskId, Task>;
 };
 
-function TaskItem({ task, tasksById }: Props) {
+function TaskItem({ task, timing, tasksById }: Props) {
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
+    id: task.id,
+  });
+
   return (
     <li
-      className="col-span-full grid grid-cols-subgrid items-center group border-b border-gray-100 px-4 py-2.5 transition-colors last:border-b-0 hover:bg-gray-50/70"
+      ref={setNodeRef}
+      style={{ transform: CSS.Translate.toString(transform), transition }}
+      className={`col-span-full grid grid-cols-subgrid items-center group border-b border-gray-100 px-4 py-2.5 transition-colors last:border-b-0 ${
+        isDragging ? "relative z-10 rounded-xl bg-white shadow-lg ring-1 ring-gray-200" : "hover:bg-gray-50/70"
+      }`}
     >
       <button
         type="button"
+        ref={setActivatorNodeRef}
+        {...attributes}
+        {...listeners}
         aria-label={`جابه‌جایی ${task.name}`}
-        className="flex size-8 cursor-grab items-center justify-center rounded-lg text-gray-400 transition-colors group-hover:text-gray-600 hover:bg-gray-100"
+        className="flex size-8 cursor-grab touch-none items-center justify-center rounded-lg text-gray-400 transition-colors group-hover:text-gray-600 hover:bg-gray-100 active:cursor-grabbing"
       >
         <GripVertical className="size-4" />
       </button>
@@ -53,8 +68,7 @@ function TaskItem({ task, tasksById }: Props) {
       </span>
 
       <span className="text-center font-mono text-sm tabular-nums text-gray-700" dir="ltr">
-        {/* Placeholder until timing is implemented */}
-        0
+        {timing ? formatTimeRange(timing) : "—"}
       </span>
 
       <TaskDetails task={task} tasksById={tasksById} />
