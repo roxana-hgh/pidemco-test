@@ -49,11 +49,13 @@ function TaskList({ order, visibleIds, tasksById, timings, dragDisabled, onMove 
       <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3 text-sm font-medium text-gray-600">
         <span />
         <span>شناسه</span>
-        <span>نام تسک</span>
-        <span>کارگاه</span>
+        <span>
+          نام تسک<span className="lg:hidden"> / کارگاه</span>
+        </span>
+        <span className="hidden lg:block">کارگاه</span>
         <span>وضعیت</span>
         <span>پیش‌نیازها</span>
-        <span className="text-center">مدت</span>
+        <span className="hidden text-center lg:block">مدت</span>
         <span className="text-center">بازه زمانی</span>
         <span />
       </div>
