@@ -1,19 +1,14 @@
-import { GripVertical, SquareArrowOutUpRight } from "lucide-react";
-import type { Task, TaskStatus } from "@/types/tasks";
-
-const statusStyles: Record<TaskStatus, { label: string; badge: string; dot: string }> = {
-  Completed: { label: "تکمیل‌شده", badge: "bg-emerald-50 text-emerald-700 ring-emerald-600/15", dot: "bg-emerald-500" },
-  Ready: { label: "آماده", badge: "bg-sky-50 text-sky-700 ring-sky-600/15", dot: "bg-sky-500" },
-  Waiting: { label: "در انتظار", badge: "bg-amber-50 text-amber-800 ring-amber-600/20", dot: "bg-amber-500" },
-};
+import { GripVertical } from "lucide-react";
+import type { Task, TaskId } from "@/types/tasks";
+import StatusBadge from "./StatusBadge";
+import TaskDetails from "./TaskDetails";
 
 type Props = {
   task: Task;
+  tasksById: Map<TaskId, Task>;
 };
 
-function TaskItem({ task }: Props) {
-  const status = statusStyles[task.status];
-
+function TaskItem({ task, tasksById }: Props) {
   return (
     <li
       className="col-span-full grid grid-cols-subgrid items-center group border-b border-gray-100 px-4 py-2.5 transition-colors last:border-b-0 hover:bg-gray-50/70"
@@ -35,12 +30,7 @@ function TaskItem({ task }: Props) {
       <span className="truncate text-sm text-gray-500">{task.workshop}</span>
 
       <span>
-        <span
-          className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset ${status.badge}`}
-        >
-          <span className={`size-1 rounded-full ${status.dot}`} />
-          {status.label}
-        </span>
+        <StatusBadge status={task.status} />
       </span>
 
       <span className="flex flex-wrap gap-1">
@@ -67,13 +57,7 @@ function TaskItem({ task }: Props) {
         0
       </span>
 
-      <button
-        type="button"
-        aria-label={`جزئیات ${task.name}`}
-        className="flex size-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900"
-      >
-        <SquareArrowOutUpRight className="size-4" />
-      </button>
+      <TaskDetails task={task} tasksById={tasksById} />
     </li>
   );
 }
