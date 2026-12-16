@@ -10,6 +10,8 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import type { Task, TaskId } from "@/types/tasks";
 import type { TaskTiming } from "@/lib/timing";
+import { createAnnouncements, screenReaderInstructions } from "./dndAccessibility";
+import KeyboardGuide from "./KeyboardGuide";
 import TaskItem from "./TaskItem";
 import { taskListColumns } from "./taskListColumns";
 
@@ -29,6 +31,8 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
+
+  const accessibility = { announcements: createAnnouncements(order, tasksById), screenReaderInstructions };
 
   function handleDragEnd({ active, over }: DragEndEvent) {
     if (!over || active.id === over.id) return;
@@ -53,7 +57,13 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
         <p className="col-span-full p-6 text-center text-sm text-gray-500">تسکی برای نمایش وجود ندارد.</p>
       ) : (
         // A fixed `id` keeps dnd-kit's generated aria IDs identical on server and client (no hydration mismatch).
-        <DndContext id="schedule-dnd" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <DndContext
+          id="schedule-dnd"
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          accessibility={accessibility}
+          onDragEnd={handleDragEnd}
+        >
           <SortableContext items={order} strategy={verticalListSortingStrategy}>
             <ol className="col-span-full grid grid-cols-subgrid">
               {tasks.map((task) => (
@@ -63,6 +73,10 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
           </SortableContext>
         </DndContext>
       )}
+
+      <div className="col-span-full rounded-b-xl border-t border-gray-100 bg-gray-50/60 px-4 py-2.5">
+        <KeyboardGuide />
+      </div>
     </div>
   );
 }

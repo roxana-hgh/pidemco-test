@@ -32,6 +32,10 @@ function TaskListSkeleton() {
           </span>
         </div>
       ))}
+
+      <div className="col-span-full rounded-b-xl border-t border-gray-100 bg-gray-50/60 px-4 py-2.5">
+        <Skeleton className="h-4 w-96 max-w-full" />
+      </div>
     </div>
   );
 }

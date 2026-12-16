@@ -17,7 +17,7 @@ function ScheduleToolbar({ canReset, onReset, children }: Props) {
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-gray-500">
           <span>ترتیب اجرا از بالا به پایین</span>
           <span className="text-gray-300">•</span>
-          <span>برای جابه‌جایی، دستگیره‌ی هر ردیف را بکشید</span>
+          <span>برای جابه‌جایی، دستگیره‌ی هر ردیف را بکشید یا از کیبورد استفاده کنید</span>
         </p>
       </div>
 
