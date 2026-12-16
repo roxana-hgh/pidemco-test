@@ -7,6 +7,7 @@ import { computeTimings } from "@/lib/timing";
 import { useScheduleOrder } from "@/hooks/useScheduleOrder";
 import Alert from "@/components/ui/Alert";
 import ScheduleSummary from "./ScheduleSummary";
+import ScheduleToolbar from "./ScheduleToolbar";
 import TaskList from "./TaskList";
 
 type Props = {
@@ -15,17 +16,21 @@ type Props = {
 
 function SchedulerBoard({ tasks }: Props) {
   const tasksById = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
-  const { order, error, moveTask, dismissError } = useScheduleOrder(tasks, tasksById);
+  const { order, error, isReordered, moveTask, reset, dismissError } = useScheduleOrder(tasks, tasksById);
 
   // Always computed from the full order, never from a filtered view.
   const timings = useMemo(() => computeTimings(order, tasksById), [order, tasksById]);
   const statusCounts = useMemo(() => countByStatus(tasks), [tasks]);
 
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-8">
       <ScheduleSummary taskCount={order.length} totalHours={timings.total} statusCounts={statusCounts} />
-      {error && <Alert message={error} onDismiss={dismissError} />}
-      <TaskList order={order} tasksById={tasksById} timings={timings.byId} onMove={moveTask} />
+
+      <div className="flex flex-col gap-4">
+        <ScheduleToolbar canReset={isReordered} onReset={reset} />
+        {error && <Alert message={error} onDismiss={dismissError} />}
+        <TaskList order={order} tasksById={tasksById} timings={timings.byId} onMove={moveTask} />
+      </div>
     </section>
   );
 }
