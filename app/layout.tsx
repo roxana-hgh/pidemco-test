@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,6 +8,11 @@ const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
   display: "swap",
 });
+
+export const metadata: Metadata = {
+  title: "برنامه‌ریزی و مدیریت تولید",
+  description: "مرتب‌سازی تسک‌های تولید با بررسی وابستگی‌ها، فیلتر و زمان‌بندی تخمینی",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
