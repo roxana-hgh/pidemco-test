@@ -16,16 +16,18 @@ import TaskItem from "./TaskItem";
 import { taskListColumns } from "./taskListColumns";
 
 type Props = {
+  /** The full schedule order. */
   order: TaskId[];
+  /** IDs to render, in schedule order (the filtered view of `order`). */
+  visibleIds: TaskId[];
   tasksById: Map<TaskId, Task>;
   timings: Map<TaskId, TaskTiming>;
   /** Called when a task is dropped on another one. The parent validates and commits the move. */
   onMove: (activeId: TaskId, overId: TaskId) => void;
 };
 
-
-function TaskList({ order, tasksById, timings, onMove }: Props) {
-  const tasks = order.flatMap((id) => tasksById.get(id) ?? []);
+function TaskList({ order, visibleIds, tasksById, timings, onMove }: Props) {
+  const tasks = visibleIds.flatMap((id) => tasksById.get(id) ?? []);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -54,7 +56,7 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
       </div>
 
       {tasks.length === 0 ? (
-        <p className="col-span-full p-6 text-center text-sm text-gray-500">تسکی برای نمایش وجود ندارد.</p>
+        <p className="col-span-full p-6 text-center text-sm text-gray-500">هیچ تسکی با این فیلترها پیدا نشد.</p>
       ) : (
         // A fixed `id` keeps dnd-kit's generated aria IDs identical on server and client (no hydration mismatch).
         <DndContext
@@ -64,7 +66,7 @@ function TaskList({ order, tasksById, timings, onMove }: Props) {
           accessibility={accessibility}
           onDragEnd={handleDragEnd}
         >
-          <SortableContext items={order} strategy={verticalListSortingStrategy}>
+          <SortableContext items={visibleIds} strategy={verticalListSortingStrategy}>
             <ol className="col-span-full grid grid-cols-subgrid">
               {tasks.map((task) => (
                 <TaskItem key={task.id} task={task} timing={timings.get(task.id)} tasksById={tasksById} />
