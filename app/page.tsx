@@ -1,9 +1,12 @@
-import Image from "next/image";
+import SchedulerBoard from "@/components/scheduler/SchedulerBoard";
+import { getTasks } from "@/lib/api";
 
-export default function Home() {
+export default async function Home() {
+  const tasks = await getTasks();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-     
+    <div className="mx-auto w-full max-w-7xl py-6">
+      <SchedulerBoard tasks={tasks} />
     </div>
   );
 }
