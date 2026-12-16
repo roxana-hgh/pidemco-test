@@ -1,9 +1,11 @@
-import { useMemo } from "react";
-import type { Task } from "@/types/tasks";
+import type { Task, TaskId } from "@/types/tasks";
+import type { TaskTiming } from "@/lib/timing";
 import TaskItem from "./TaskItem";
 
 type Props = {
-  tasks: Task[];
+  order: TaskId[];
+  tasksById: Map<TaskId, Task>;
+  timings: Map<TaskId, TaskTiming>;
 };
 
 /**
@@ -13,11 +15,11 @@ type Props = {
 export const taskListColumns =
   "grid grid-cols-[2rem_3.5rem_minmax(0,1.5fr)_minmax(0,1fr)_7rem_minmax(0,1fr)_3rem_minmax(0,1.5fr)_2.5rem] items-center gap-x-4";
 
-function TaskList({ tasks }: Props) {
-  const tasksById = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
+function TaskList({ order, tasksById, timings }: Props) {
+  const tasks = order.flatMap((id) => tasksById.get(id) ?? []);
 
   return (
-    <div className={taskListColumns}>
+    <div className={` ${taskListColumns} mt-5`}>
       <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 pb-2.5 text-xs font-medium text-gray-500">
         <span />
         <span>شناسه</span>
@@ -35,7 +37,7 @@ function TaskList({ tasks }: Props) {
       ) : (
         <ol className="col-span-full grid grid-cols-subgrid">
           {tasks.map((task) => (
-            <TaskItem key={task.id} task={task} tasksById={tasksById} />
+            <TaskItem key={task.id} task={task} timing={timings.get(task.id)} tasksById={tasksById} />
           ))}
         </ol>
       )}

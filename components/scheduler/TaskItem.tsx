@@ -1,14 +1,16 @@
 import { GripVertical } from "lucide-react";
 import type { Task, TaskId } from "@/types/tasks";
+import { formatTimeRange, type TaskTiming } from "@/lib/timing";
 import StatusBadge from "./StatusBadge";
 import TaskDetails from "./TaskDetails";
 
 type Props = {
   task: Task;
+  timing: TaskTiming | undefined;
   tasksById: Map<TaskId, Task>;
 };
 
-function TaskItem({ task, tasksById }: Props) {
+function TaskItem({ task, timing, tasksById }: Props) {
   return (
     <li
       className="col-span-full grid grid-cols-subgrid items-center group border-b border-gray-100 px-4 py-2.5 transition-colors last:border-b-0 hover:bg-gray-50/70"
@@ -53,8 +55,7 @@ function TaskItem({ task, tasksById }: Props) {
       </span>
 
       <span className="text-center font-mono text-sm tabular-nums text-gray-700" dir="ltr">
-        {/* Placeholder until timing is implemented */}
-        0
+        {timing ? formatTimeRange(timing) : "—"}
       </span>
 
       <TaskDetails task={task} tasksById={tasksById} />
