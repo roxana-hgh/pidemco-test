@@ -10,9 +10,11 @@ type Props = {
   task: Task;
   timing: TaskTiming | undefined;
   tasksById: Map<TaskId, Task>;
+  /** Mirrors the SortableContext `disabled` flag, for the handle's look and hint. */
+  dragDisabled: boolean;
 };
 
-function TaskItem({ task, timing, tasksById }: Props) {
+function TaskItem({ task, timing, tasksById, dragDisabled }: Props) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
   });
@@ -31,7 +33,12 @@ function TaskItem({ task, timing, tasksById }: Props) {
         {...attributes}
         {...listeners}
         aria-label={`جابه‌جایی ${task.name}`}
-        className="flex size-8 cursor-grab touch-none items-center justify-center rounded-lg text-gray-400 transition-colors group-hover:text-gray-600 hover:bg-gray-100 active:cursor-grabbing"
+        title={dragDisabled ? "جابه‌جایی هنگام فیلتر غیرفعال است" : undefined}
+        className={`flex size-8 touch-none items-center justify-center rounded-lg transition-colors ${
+          dragDisabled
+            ? "cursor-not-allowed text-gray-200"
+            : "cursor-grab text-gray-400 group-hover:text-gray-600 hover:bg-gray-100 active:cursor-grabbing"
+        }`}
       >
         <GripVertical className="size-4" />
       </button>

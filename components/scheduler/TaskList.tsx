@@ -22,11 +22,13 @@ type Props = {
   visibleIds: TaskId[];
   tasksById: Map<TaskId, Task>;
   timings: Map<TaskId, TaskTiming>;
+  /** True while filters hide tasks: dragging is turned off, since the drop position would be ambiguous. */
+  dragDisabled: boolean;
   /** Called when a task is dropped on another one. The parent validates and commits the move. */
   onMove: (activeId: TaskId, overId: TaskId) => void;
 };
 
-function TaskList({ order, visibleIds, tasksById, timings, onMove }: Props) {
+function TaskList({ order, visibleIds, tasksById, timings, dragDisabled, onMove }: Props) {
   const tasks = visibleIds.flatMap((id) => tasksById.get(id) ?? []);
 
   const sensors = useSensors(
@@ -37,7 +39,8 @@ function TaskList({ order, visibleIds, tasksById, timings, onMove }: Props) {
   const accessibility = { announcements: createAnnouncements(order, tasksById), screenReaderInstructions };
 
   function handleDragEnd({ active, over }: DragEndEvent) {
-    if (!over || active.id === over.id) return;
+    // Guard in logic too, not only in the UI.
+    if (dragDisabled || !over || active.id === over.id) return;
     onMove(active.id as TaskId, over.id as TaskId);
   }
 
@@ -66,10 +69,16 @@ function TaskList({ order, visibleIds, tasksById, timings, onMove }: Props) {
           accessibility={accessibility}
           onDragEnd={handleDragEnd}
         >
-          <SortableContext items={visibleIds} strategy={verticalListSortingStrategy}>
+          <SortableContext items={visibleIds} strategy={verticalListSortingStrategy} disabled={dragDisabled}>
             <ol className="col-span-full grid grid-cols-subgrid">
               {tasks.map((task) => (
-                <TaskItem key={task.id} task={task} timing={timings.get(task.id)} tasksById={tasksById} />
+                <TaskItem
+                  key={task.id}
+                  task={task}
+                  timing={timings.get(task.id)}
+                  tasksById={tasksById}
+                  dragDisabled={dragDisabled}
+                />
               ))}
             </ol>
           </SortableContext>

@@ -52,6 +52,7 @@ function SchedulerBoard({ tasks }: Props) {
           visibleIds={visibleIds}
           tasksById={tasksById}
           timings={timings.byId}
+          dragDisabled={isFiltered}
           onMove={moveTask}
         />
       </div>
