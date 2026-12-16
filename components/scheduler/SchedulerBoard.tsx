@@ -31,12 +31,18 @@ function SchedulerBoard({ tasks }: Props) {
   const visibleIds = useMemo(() => filterOrder(order, tasksById, filters), [order, tasksById, filters]);
   const isFiltered = hasActiveFilters(filters);
 
+  /** Reset restores the initial order and clears every filter. */
+  function handleReset() {
+    reset();
+    setFilters(EMPTY_FILTERS);
+  }
+
   return (
     <section className="flex flex-col gap-8">
       <ScheduleSummary taskCount={order.length} totalHours={timings.total} statusCounts={statusCounts} />
 
       <div className="flex flex-col gap-4">
-        <ScheduleToolbar canReset={isReordered} onReset={reset}>
+        <ScheduleToolbar canReset={isReordered || isFiltered} onReset={handleReset}>
           <TaskFilters filters={filters} workshops={workshops} onChange={setFilters} />
         </ScheduleToolbar>
         {isFiltered && (
