@@ -13,7 +13,7 @@ import type { TaskTiming } from "@/lib/timing";
 import { createAnnouncements, screenReaderInstructions } from "./dndAccessibility";
 import KeyboardGuide from "./KeyboardGuide";
 import TaskItem from "./TaskItem";
-import { taskListColumns } from "./taskListColumns";
+import { taskListColumns, taskListScroll } from "./taskListColumns";
 
 type Props = {
   /** The full schedule order. */
@@ -45,50 +45,52 @@ function TaskList({ order, visibleIds, tasksById, timings, dragDisabled, onMove 
   }
 
   return (
-    <div className={`${taskListColumns} rounded-xl border border-gray-200 bg-white`}>
-      <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3 text-sm font-medium text-gray-600">
-        <span />
-        <span>شناسه</span>
-        <span>
-          نام تسک<span className="lg:hidden"> / کارگاه</span>
-        </span>
-        <span className="hidden lg:block">کارگاه</span>
-        <span>وضعیت</span>
-        <span>پیش‌نیازها</span>
-        <span className="hidden text-center lg:block">مدت</span>
-        <span className="text-center">بازه زمانی</span>
-        <span />
-      </div>
+    <div className={taskListScroll}>
+      <div className={`${taskListColumns} rounded-xl border border-gray-200 bg-white`}>
+        <div className="col-span-full grid grid-cols-subgrid border-b border-gray-200 px-4 py-3 text-sm font-medium text-gray-600">
+          <span />
+          <span>شناسه</span>
+          <span>
+            نام تسک<span className="lg:hidden"> / کارگاه</span>
+          </span>
+          <span className="hidden lg:block">کارگاه</span>
+          <span>وضعیت</span>
+          <span>پیش‌نیازها</span>
+          <span className="hidden text-center lg:block">مدت</span>
+          <span className="text-center">بازه زمانی</span>
+          <span />
+        </div>
 
-      {tasks.length === 0 ? (
-        <p className="col-span-full p-6 text-center text-sm text-gray-500">هیچ تسکی با این فیلترها پیدا نشد.</p>
-      ) : (
-        // A fixed `id` keeps dnd-kit's generated aria IDs identical on server and client (no hydration mismatch).
-        <DndContext
-          id="schedule-dnd"
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          accessibility={accessibility}
-          onDragEnd={handleDragEnd}
-        >
-          <SortableContext items={visibleIds} strategy={verticalListSortingStrategy} disabled={dragDisabled}>
-            <ol className="col-span-full grid grid-cols-subgrid">
-              {tasks.map((task) => (
-                <TaskItem
-                  key={task.id}
-                  task={task}
-                  timing={timings.get(task.id)}
-                  tasksById={tasksById}
-                  dragDisabled={dragDisabled}
-                />
-              ))}
-            </ol>
-          </SortableContext>
-        </DndContext>
-      )}
+        {tasks.length === 0 ? (
+          <p className="col-span-full p-6 text-center text-sm text-gray-500">هیچ تسکی با این فیلترها پیدا نشد.</p>
+        ) : (
+          // A fixed `id` keeps dnd-kit's generated aria IDs identical on server and client (no hydration mismatch).
+          <DndContext
+            id="schedule-dnd"
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            accessibility={accessibility}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext items={visibleIds} strategy={verticalListSortingStrategy} disabled={dragDisabled}>
+              <ol className="col-span-full grid grid-cols-subgrid">
+                {tasks.map((task) => (
+                  <TaskItem
+                    key={task.id}
+                    task={task}
+                    timing={timings.get(task.id)}
+                    tasksById={tasksById}
+                    dragDisabled={dragDisabled}
+                  />
+                ))}
+              </ol>
+            </SortableContext>
+          </DndContext>
+        )}
 
-      <div className="col-span-full rounded-b-xl border-t border-gray-100 bg-gray-50/60 px-4 py-2.5">
-        <KeyboardGuide />
+        <div className="col-span-full rounded-b-xl border-t border-gray-100 bg-gray-50/60 px-4 py-2.5">
+          <KeyboardGuide />
+        </div>
       </div>
     </div>
   );
