@@ -63,7 +63,7 @@ function SchedulerBoard({ tasks }: Props) {
         )}
         {view === "list" ? (
           <>
-            {error && <Alert message={error} onDismiss={dismissError} />}
+            {error && <Alert title="جابه‌جایی انجام نشد" message={error} onDismiss={dismissError} />}
             <TaskList
               order={order}
               visibleIds={visibleIds}
