@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
+import { browser } from "react-dom";
 import type { Task } from "@/types/tasks";
 import { countByStatus } from "@/lib/status";
 import { computeTimings } from "@/lib/timing";
@@ -17,7 +18,10 @@ type Props = {
   tasks: Task[];
 };
 
+/** Browser-only: the schedule order is restored from localStorage, so the server renders the Suspense fallback instead. */
 function SchedulerBoard({ tasks }: Props) {
+  use(browser("The saved schedule order is stored in localStorage."));
+
   const tasksById = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
   const workshops = useMemo(() => getWorkshops(tasks), [tasks]);
   const { order, error, isReordered, moveTask, reset, dismissError } = useScheduleOrder(tasks, tasksById);

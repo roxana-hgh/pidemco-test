@@ -2,15 +2,20 @@ import { useCallback, useMemo, useState } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
 import type { Task, TaskId } from "@/types/tasks";
 import { findOrderViolation } from "@/lib/dependencies";
+import { clearSavedOrder, parseSavedOrder, readSavedOrder, saveOrder } from "@/lib/orderStorage";
 
 /**
  * Owns the schedule order: the single ordered array of task IDs.
- * Every move is validated against the dependencies before it is committed.
+ * Every move is validated against the dependencies before it is committed, then saved to localStorage.
+ * Browser-only: the component using it must call `use(browser())`, because the initial state reads localStorage.
  */
 export function useScheduleOrder(tasks: Task[], tasksById: Map<TaskId, Task>) {
   const initialOrder = useMemo(() => tasks.map((t) => t.id), [tasks]);
 
-  const [order, setOrder] = useState<TaskId[]>(initialOrder);
+  // Start from the saved order if it is still valid, otherwise from the initial order.
+  const [order, setOrder] = useState<TaskId[]>(
+    () => parseSavedOrder(readSavedOrder(), initialOrder, tasksById) ?? initialOrder,
+  );
   const [error, setError] = useState<string | null>(null);
 
   const isReordered = order.some((id, index) => id !== initialOrder[index]);
@@ -29,12 +34,14 @@ export function useScheduleOrder(tasks: Task[], tasksById: Map<TaskId, Task>) {
     }
 
     setOrder(next);
+    saveOrder(next);
     setError(null);
   }
 
-  /** Restores the initial order and clears any message. */
+  /** Restores the initial order, clears the saved order and any message. */
   function reset() {
     setOrder(initialOrder);
+    clearSavedOrder();
     setError(null);
   }
 
