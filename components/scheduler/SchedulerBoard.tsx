@@ -10,9 +10,11 @@ import { useScheduleOrder } from "@/hooks/useScheduleOrder";
 import Alert from "@/components/ui/Alert";
 import FilterSummary from "./FilterSummary";
 import ScheduleSummary from "./ScheduleSummary";
+import ScheduleTimeline from "./ScheduleTimeline";
 import ScheduleToolbar from "./ScheduleToolbar";
 import TaskFilters from "./TaskFilters";
 import TaskList from "./TaskList";
+import ViewSwitch, { type ScheduleView } from "./ViewSwitch";
 
 type Props = {
   tasks: Task[];
@@ -26,6 +28,7 @@ function SchedulerBoard({ tasks }: Props) {
   const workshops = useMemo(() => getWorkshops(tasks), [tasks]);
   const { order, error, isReordered, moveTask, reset, dismissError } = useScheduleOrder(tasks, tasksById);
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
+  const [view, setView] = useState<ScheduleView>("list");
 
   // Always computed from the full order, never from a filtered view.
   const timings = useMemo(() => computeTimings(order, tasksById), [order, tasksById]);
@@ -46,25 +49,39 @@ function SchedulerBoard({ tasks }: Props) {
       <ScheduleSummary taskCount={order.length} totalHours={timings.total} statusCounts={statusCounts} />
 
       <div className="flex flex-col gap-4">
-        <ScheduleToolbar canReset={isReordered || isFiltered} onReset={handleReset}>
+        <ScheduleToolbar view={view} canReset={isReordered || isFiltered} onReset={handleReset}>
+          <ViewSwitch value={view} onChange={setView} />
           <TaskFilters filters={filters} workshops={workshops} onChange={setFilters} />
         </ScheduleToolbar>
         {isFiltered && (
           <FilterSummary
+            view={view}
             visibleCount={visibleIds.length}
             totalCount={order.length}
             onClear={() => setFilters(EMPTY_FILTERS)}
           />
         )}
-        {error && <Alert message={error} onDismiss={dismissError} />}
-        <TaskList
-          order={order}
-          visibleIds={visibleIds}
-          tasksById={tasksById}
-          timings={timings.byId}
-          dragDisabled={isFiltered}
-          onMove={moveTask}
-        />
+        {view === "list" ? (
+          <>
+            {error && <Alert message={error} onDismiss={dismissError} />}
+            <TaskList
+              order={order}
+              visibleIds={visibleIds}
+              tasksById={tasksById}
+              timings={timings.byId}
+              dragDisabled={isFiltered}
+              onMove={moveTask}
+            />
+          </>
+        ) : (
+          <ScheduleTimeline
+            order={order}
+            visibleIds={visibleIds}
+            tasksById={tasksById}
+            timings={timings.byId}
+            totalHours={timings.total}
+          />
+        )}
       </div>
     </section>
   );
