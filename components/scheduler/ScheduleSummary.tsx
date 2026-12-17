@@ -17,7 +17,7 @@ const statusItems: { status: TaskStatus; icon: LucideIcon }[] = [
 
 function ScheduleSummary({ taskCount, totalHours, statusCounts }: Props) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 md:flex-row md:items-center md:justify-between">
       <div className="flex items-center gap-6 px-1">
         <Metric icon={Clock} iconClass="bg-gray-900 text-white" label="مدت کل برنامه" value={`${totalHours}h`} />
         <span className="h-10 w-px bg-gray-200" />
@@ -26,9 +26,9 @@ function ScheduleSummary({ taskCount, totalHours, statusCounts }: Props) {
 
       <ul className="grid grid-cols-3 gap-2">
         {statusItems.map(({ status, icon: Icon }) => (
-          <li key={status} className="flex items-center gap-3 rounded-xl bg-gray-50/40 border border-gray-50 px-3 py-2.5">
+          <li key={status} className="flex items-center gap-3 rounded-md bg-gray-50 px-3 py-2.5">
             <span
-              className={`flex size-7 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ${statusStyles[status].badge}`}
+              className={`flex size-7 shrink-0 items-center justify-center rounded-md ${statusStyles[status].badge}`}
             >
               <Icon className="size-4" />
             </span>
@@ -50,7 +50,7 @@ type MetricProps = { icon: LucideIcon; iconClass: string; label: string; value: 
 function Metric({ icon: Icon, iconClass, label, value }: MetricProps) {
   return (
     <div className="flex items-center gap-3">
-      <span className={`flex size-8 items-center justify-center rounded-lg ${iconClass}`}>
+      <span className={`flex size-8 items-center justify-center rounded-md ${iconClass}`}>
         <Icon className="size-4" />
       </span>
       <div className="flex flex-col">
