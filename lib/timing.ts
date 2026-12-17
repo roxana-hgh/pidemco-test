@@ -28,6 +28,15 @@ export function computeTimings(order: TaskId[], tasksById: Map<TaskId, Task>): S
   return { byId, total: clock };
 }
 
+/** Hour marks for the timeline axis, one every `step` hours: 0, 6, 12, … */
+export function getTimelineTicks(total: number, step = 6): number[] {
+  const ticks: number[] = [];
+  for (let hour = 0; hour <= total; hour += step) {
+    ticks.push(hour);
+  }
+  return ticks;
+}
+
 /** "0h → 3h" */
 export function formatTimeRange({ start, end }: TaskTiming): string {
   return `${start}h → ${end}h`;
