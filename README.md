@@ -7,6 +7,8 @@
 
 **مخزن GitHub:** https://github.com/roxana-hgh/pidemco-test
 
+**نسخه‌ی آنلاین (Vercel):** https://pidemco-test.vercel.app
+
 ---
 
 ## فهرست
